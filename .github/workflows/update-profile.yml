@@ -1,12 +1,13 @@
-name: Update profile card
+name: Update profile SVGs
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "17 */12 * * *"
   workflow_dispatch:
   push:
     paths:
       - "scripts/**"
+      - ".github/workflows/update-profile.yml"
 
 jobs:
   update:
@@ -22,19 +23,19 @@ jobs:
         with:
           ref: ${{ github.ref }}
 
-      - name: Generate card
+      - name: Generate profile card and skyline
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/build_svg.py
 
-      - name: Commit updated card
+      - name: Commit updated SVGs
         run: |
-          git add -- assets/neofetch.svg
-          if git diff --cached --quiet -- assets/neofetch.svg
+          git add -- assets/neofetch.svg assets/skyline.svg
+          if git diff --cached --quiet -- assets/neofetch.svg assets/skyline.svg
           then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update profile card [skip ci]" -- assets/neofetch.svg
+          git commit -m "Update profile SVGs [skip ci]" -- assets/neofetch.svg assets/skyline.svg
           git push origin "HEAD:$GITHUB_REF"

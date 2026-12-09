@@ -1,5 +1,6 @@
 import json
-from datetime import date, datetime, timezone
+import re
+from datetime import date, datetime, timedelta, timezone
 from itertools import combinations
 from xml.etree import ElementTree as ET
 
@@ -26,7 +27,10 @@ def check_layout(svg):
     for label in svg.findall(".//{*}text"):
         x, y, size = (float(label.attrib[k]) for k in ("x", "y", "font-size"))
         assert label.get("lengthAdjust") == "spacingAndGlyphs"
-        right = x + float(label.attrib["textLength"])
+        length = float(label.attrib["textLength"])
+        if label.get("text-anchor") == "end":
+            x -= length
+        right = x + length
         top, bottom = y - size, y + size / 4
         assert 0 <= x < right <= width and 0 <= top < bottom <= height, label.text
         boxes.append((x, top, right, bottom))
@@ -34,13 +38,18 @@ def check_layout(svg):
         assert r1 <= x2 or r2 <= x1 or b1 <= y2 or b2 <= y1
 
 
-def test_checked_in_card_is_valid_and_rebuilds_offline():
-    card = profile.OUTPUT.read_text(encoding="utf-8")
-    svg = ET.fromstring(card)
+@pytest.mark.parametrize("path,model,render,height", [
+    (profile.OUTPUT, profile.Stats, profile.render, 280),
+    (profile.SKYLINE_OUTPUT, profile.Skyline, profile.render_skyline, 320),
+])
+def test_checked_in_svg_is_valid_and_rebuilds_offline(path, model, render, height):
+    asset = path.read_text(encoding="utf-8")
+    svg = ET.fromstring(asset)
+    assert svg.get("width") == "100%"
+    assert svg.get("viewBox") == f"0 0 850 {height}"
     check_layout(svg)
-    assert "Full-stack & Python tooling" in [label.text for label in svg.findall("{*}text")]
     snapshot = json.loads(svg.findtext("{*}metadata"))
-    assert profile.render(profile.Stats(**snapshot)).decode() == card
+    assert render(model(**snapshot)).decode() == asset
 
 
 def test_escaping_long_labels_and_proportional_bar():
@@ -54,6 +63,7 @@ def test_escaping_long_labels_and_proportional_bar():
     svg = ET.fromstring(profile.render(stats))
     check_layout(svg)
     labels = [label.text for label in svg.findall("{*}text")]
+    assert "Full-stack & Python tooling" in labels
     assert f"{special} 60.0%" in labels
     assert "Other 5.0%" in labels
     assert long_name[:-1] + "� (25 bytes)" in [el.text for el in svg.findall(".//{*}title")]
@@ -119,3 +129,77 @@ def test_empty_and_expired_streaks():
     assert profile.streaks([], today) == (0, 0)
     assert profile.streaks([date(2025, 2, 1), date(2025, 2, 2)], today) == (0, 2)
     assert profile.streaks([date(2025, 2, 1), today], today) == (1, 1)
+
+
+def test_calendar_dates_and_commit_only_counts(monkeypatch):
+    first = date(2023, 12, 31)
+    dates = [(first + timedelta(days=i)).isoformat() for i in range(364)]
+    commits = {"2024-02-29": 7, dates[-1]: 2}
+    requested = []
+
+    def query_user(token, query, **variables):
+        if query == profile.CALENDAR:
+            assert variables == {"start": "2023-12-31T00:00:00Z", "end": "2024-12-28T23:59:59Z"}
+            weeks = [{"contributionDays": [
+                {"date": day, "contributionCount": 1 + commits.get(day, 0)} for day in dates[i:i + 7]
+            ]} for i in range(0, 364, 7)]
+            return {"contributionsCollection": {
+                "totalCommitContributions": 9, "contributionCalendar": {"weeks": weeks},
+            }}
+        result = {}
+        for alias, start, end in re.findall(
+            r'(d\d+): contributionsCollection\(from: "([\d-]+)T00:00:00Z", to: "([\d-]+)T23:59:59Z"\)',
+            query,
+        ):
+            assert start == end
+            requested.append(start)
+            result[alias] = {"totalCommitContributions": commits.get(start, 0)}
+        return result
+
+    monkeypatch.setattr(profile, "query_user", query_user)
+    calendar = profile.fetch_skyline("test", date(2025, 1, 1))
+    assert requested == dates
+    assert calendar.first_day == dates[0]
+    assert calendar.commits == [commits.get(day, 0) for day in dates]
+    assert calendar.contributions == [n + 1 for n in calendar.commits]
+
+
+@pytest.mark.parametrize("active", [False, True])
+def test_skyline_towers_depth_heights_and_peak_glints(active):
+    first = date(2025, 1, 5)
+    commits = [0] * 364
+    if active:
+        commits[0], commits[7], commits[-1] = 12, 1, 12
+    counts = [n + 3 for n in commits]
+    svg = ET.fromstring(profile.render_skyline(profile.Skyline(first.isoformat(), counts, commits)))
+    check_layout(svg)
+    bands = svg.findall("{*}g[@id='city']/{*}g")
+    assert len(bands) == 58
+    delays = [float(band.get("style").removeprefix("animation-delay:")[:-1]) for band in bands]
+    assert all(a < b for a, b in zip(delays, delays[1:]))
+    assert "sweep 6s" in svg.findtext("{*}style")
+    seen = {}
+    peak = max(commits)
+    for depth, band in enumerate(bands):
+        for tower in band.findall("{*}g"):
+            stamp, commit_label, activity_label = tower.findtext("{*}title").split(" · ")
+            i = (date.fromisoformat(stamp) - first).days
+            assert i not in seen and i // 7 + i % 7 == depth
+            assert commit_label == f"Commits {commits[i]:,}"
+            assert activity_label == f"Contributions {counts[i]:,}"
+            faces = tower.findall("{*}polygon")
+            assert len(faces) == len({face.get("fill") for face in faces}) == 3
+            left, right, roof = [face.get("points").split() for face in faces]
+            assert left[:2] == [roof[3], roof[2]]
+            assert right[:2] == [roof[2], roof[1]]
+            assert left[2] == right[3]
+            back_x, back_y = map(float, roof[0].split(","))
+            right_x, right_y = map(float, roof[1].split(","))
+            assert (right_y - back_y) / (right_x - back_x) == pytest.approx(3 ** -0.5, abs=.02)
+            seen[i] = float(left[2].split(",")[1]) - float(left[1].split(",")[1])
+            assert (tower.find("{*}polyline") is not None) == (peak > 0 and commits[i] == peak)
+    assert sorted(seen) == list(range(364))
+    assert 0 < seen[1] < 2
+    if active:
+        assert seen[0] > seen[7] > seen[1]
+    assert f"PEAK: {peak} COMMITS/DAY" in [el.text for el in svg.findall("{*}text")]
