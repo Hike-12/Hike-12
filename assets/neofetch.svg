@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="338" viewBox="0 0 680 338" role="img" aria-labelledby="title description" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">
+  <title id="title">aliqyaan@github</title>
+  <desc id="description">All available years of GitHub contributions. The current streak can continue from yesterday in UTC. Stars and language bytes cover owned public non-fork repositories.</desc>
+  <metadata>{"commits": 2293, "contributions": 4818, "current_streak": 525, "languages": {"C": 1425, "C++": 105840, "CMake": 19728, "CSS": 302595, "Dart": 274720, "Dockerfile": 2090, "Go": 60923, "HTML": 173173, "Java": 33757, "JavaScript": 6839882, "Kotlin": 8318, "Objective-C": 38, "PHP": 4870, "PLpgSQL": 6450, "PowerShell": 1958, "Python": 1094778, "Rust": 245705, "Shell": 3302, "Swift": 2170, "TypeScript": 2166868, "WGSL": 53649}, "longest_streak": 525, "non_fork_repos": 60, "public_repos": 68, "stars": 168}</metadata>
+  <rect x="0.5" y="0.5" width="679" height="337" fill="#0d1117" rx="10" stroke="#30363d" />
+  <rect x="1" y="37" width="678" height="1" fill="#30363d" />
+  <rect x="18" y="16" width="6" height="6" fill="#505a65" rx="3" />
+  <rect x="30" y="16" width="6" height="6" fill="#505a65" rx="3" />
+  <rect x="42" y="16" width="6" height="6" fill="#505a65" rx="3" />
+  <text x="65" y="24" font-size="14" fill="#8b949e" textLength="84.0" lengthAdjust="spacingAndGlyphs">$ neofetch</text>
+  <g fill="#38bdf8" aria-hidden="true">
+    <polygon points="28,158 37,158 37,179 57,179 57,158 66,158 66,209 57,209 57,188 37,188 37,209 28,209" />
+    <polygon points="75,169 88,158 97,158 97,209 88,209 88,170 75,181" />
+    <polygon points="107,168 117,158 138,158 146,166 146,180 116,201 146,201 146,209 106,209 106,197 137,175 137,167 121,167 113,175" />
+  </g>
+  <rect x="166" y="60" width="1" height="256" fill="#30363d" />
+  <text x="188" y="76" font-size="22" fill="#38bdf8" textLength="198.0" lengthAdjust="spacingAndGlyphs" font-weight="600">aliqyaan@github</text>
+  <text x="188" y="108" font-size="16" fill="#8b949e" textLength="48.0" lengthAdjust="spacingAndGlyphs">Focus</text>
+  <text x="285" y="108" font-size="16" fill="#e6edf3" textLength="259.2" lengthAdjust="spacingAndGlyphs">Full-stack &amp; Python tooling</text>
+  <text x="188" y="132" font-size="16" fill="#8b949e" textLength="48.0" lengthAdjust="spacingAndGlyphs">Stack</text>
+  <text x="285" y="132" font-size="16" fill="#e6edf3" textLength="259.2" lengthAdjust="spacingAndGlyphs">Python · TypeScript · React</text>
+  <text x="188" y="156" font-size="16" fill="#8b949e" textLength="67.2" lengthAdjust="spacingAndGlyphs">Commits</text>
+  <text x="285" y="156" font-size="16" fill="#e6edf3" textLength="316.8" lengthAdjust="spacingAndGlyphs">2,293 · 4,818 total contributions</text>
+  <text x="188" y="180" font-size="16" fill="#8b949e" textLength="57.6" lengthAdjust="spacingAndGlyphs">Streak</text>
+  <text x="285" y="180" font-size="16" fill="#e6edf3" textLength="259.2" lengthAdjust="spacingAndGlyphs">525d current · 525d longest</text>
+  <text x="188" y="204" font-size="16" fill="#8b949e" textLength="48.0" lengthAdjust="spacingAndGlyphs">Stars</text>
+  <text x="285" y="204" font-size="16" fill="#e6edf3" textLength="28.8" lengthAdjust="spacingAndGlyphs">168</text>
+  <text x="188" y="228" font-size="16" fill="#8b949e" textLength="48.0" lengthAdjust="spacingAndGlyphs">Repos</text>
+  <text x="285" y="228" font-size="16" fill="#e6edf3" textLength="220.8" lengthAdjust="spacingAndGlyphs">68 public · 60 non-fork</text>
+  <text x="188" y="259" font-size="16" fill="#8b949e" textLength="86.4" lengthAdjust="spacingAndGlyphs">Languages</text>
+  <g id="language-bar">
+    <rect x="285" y="251" width="371" height="8" fill="#30363d" />
+    <rect x="285" y="251" width="223" height="8" fill="#38bdf8" />
+    <rect x="508" y="251" width="70" height="8" fill="#84afc9" />
+    <rect x="578" y="251" width="36" height="8" fill="#bbc7d1" />
+    <rect x="614" y="251" width="42" height="8" fill="#536273" />
+  </g>
+  <rect x="285" y="276" width="7" height="7" fill="#38bdf8" />
+  <text x="299" y="284" font-size="13" fill="#e6edf3" textLength="124.8" lengthAdjust="spacingAndGlyphs">JavaScript 60.0%<title>JavaScript (6,839,882 bytes)</title>
+  </text>
+  <rect x="470" y="276" width="7" height="7" fill="#84afc9" />
+  <text x="484" y="284" font-size="13" fill="#e6edf3" textLength="124.8" lengthAdjust="spacingAndGlyphs">TypeScript 19.0%<title>TypeScript (2,166,868 bytes)</title>
+  </text>
+  <rect x="285" y="297" width="7" height="7" fill="#bbc7d1" />
+  <text x="299" y="305" font-size="13" fill="#e6edf3" textLength="85.8" lengthAdjust="spacingAndGlyphs">Python 9.6%<title>Python (1,094,778 bytes)</title>
+  </text>
+  <rect x="470" y="297" width="7" height="7" fill="#536273" />
+  <text x="484" y="305" font-size="13" fill="#e6edf3" textLength="85.8" lengthAdjust="spacingAndGlyphs">Other 11.4%<title>Other (1,300,711 bytes)</title>
+  </text>
+</svg>
