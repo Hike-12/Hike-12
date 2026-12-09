@@ -63,7 +63,9 @@ def test_escaping_long_labels_and_proportional_bar():
     svg = ET.fromstring(profile.render(stats))
     check_layout(svg)
     labels = [label.text for label in svg.findall("{*}text")]
-    assert "Full-stack & Python tooling" in labels
+    assert svg.findtext("{*}title") == "Hike-12"
+    assert "Hike-12" in labels
+    assert "PERN Full Stack and Python" in labels
     assert f"{special} 60.0%" in labels
     assert "Other 5.0%" in labels
     assert long_name[:-1] + "� (25 bytes)" in [el.text for el in svg.findall(".//{*}title")]

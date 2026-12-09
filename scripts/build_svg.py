@@ -223,20 +223,15 @@ def serialize(svg):
 
 
 def render(stats):
-    key_x, value_x, right = 235, 342, WIDTH - 24
-    svg = canvas(280, "aliqyaan@github",
+    key_x, value_x, right = 24, 136, WIDTH - 24
+    svg = canvas(280, LOGIN,
                  "All available years of GitHub contributions. The current streak can continue "
                  "from yesterday in UTC. Stars and language bytes cover owned public non-fork repositories.",
                  stats)
     ET.SubElement(svg, "style").text = """
-    @keyframes breathe {
-      0%, 100% { transform: translateY(2px) scale(.93); opacity: .72 }
-      50% { transform: translateY(-3px) scale(1.08); opacity: 1 }
-    }
     @keyframes blink { 50% { opacity: 0 } }
-    .core { transform-box: fill-box; transform-origin: center; animation: breathe 4.8s ease-in-out infinite }
     .cursor { animation: blink 1.2s step-end infinite }
-    @media (prefers-reduced-motion: reduce) { .core, .cursor { animation: none } }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation: none } }
     """
     rect(svg, 1, 35, WIDTH - 2, 1, BORDER)
     for x, color in zip((19, 32, 45), ("#172554", "#1e40af", BLUE)):
@@ -244,28 +239,9 @@ def render(stats):
     text(svg, 68, 23, "$ neofetch", 13, HIGHLIGHT)
     rect(svg, 150, 12, 7, 13, BLUE, **{"class": "cursor"})
 
-    emblem = ET.SubElement(svg, "g", transform="translate(110 155)", **{
-        "aria-hidden": "true", "stroke-linejoin": "round", "stroke-width": "1.6",
-    })
-    for outline, fill in (
-        ("M0,-68 59,-34 0,0 -59,-34Z", "#172554"),
-        ("M-59,-34 0,0 V68 L-59,34Z", "#111d36"),
-        ("M0,0 59,-34 V34 L0,68Z", "#10182a"),
-    ):
-        ET.SubElement(emblem, "path", d=outline, fill=fill, stroke="#2563eb")
-    ET.SubElement(emblem, "path", d="M0,-68 V0 M-59,34 0,0 59,34", fill="none",
-                  stroke="#1e40af", **{"stroke-dasharray": "2 5"})
-    core = ET.SubElement(emblem, "g", {"class": "core"})
-    ET.SubElement(core, "path", d="M0,-34 29,-17 V17 L0,34 -29,17 V-17Z",
-                  fill="#172554", stroke=BLUE)
-    ET.SubElement(core, "path", d="M-29,-17 0,0 29,-17 M0,0 V34", fill="none", stroke=HIGHLIGHT)
-    for x, y in ((0, -68), (-59, -34), (59, -34), (0, 68)):
-        ET.SubElement(emblem, "circle", cx=str(x), cy=str(y), r="2.3", fill=HIGHLIGHT)
-    rect(svg, 207, 57, 1, 201, BORDER)
-
-    text(svg, key_x, 70, "aliqyaan@github", 22, HIGHLIGHT).set("font-weight", "600")
+    text(svg, key_x, 70, LOGIN, 22, HIGHLIGHT).set("font-weight", "600")
     rows = (
-        ("Focus", "Full-stack & Python tooling"),
+        ("Focus", "PERN Full Stack and Python"),
         ("Stack", "Python · TypeScript · React"),
         ("Commits", f"{stats.commits:,} · {stats.contributions:,} total contributions"),
         ("Streak", f"{stats.current_streak:,}d current · {stats.longest_streak:,}d longest"),
