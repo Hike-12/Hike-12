@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 850 280" role="img" aria-labelledby="title description" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">
   <title id="title">Hike-12</title>
   <desc id="description">All available years of GitHub contributions. The current streak can continue from yesterday in UTC. Stars and language bytes cover owned public non-fork repositories.</desc>
-  <metadata>{"commits": 2299, "contributions": 4824, "current_streak": 525, "languages": {"C": 1425, "C++": 105840, "CMake": 19728, "CSS": 302595, "Dart": 274720, "Dockerfile": 2090, "Go": 60923, "HTML": 173173, "Java": 33757, "JavaScript": 6839882, "Kotlin": 8318, "Objective-C": 38, "PHP": 4870, "PLpgSQL": 6450, "PowerShell": 1958, "Python": 1096192, "Rust": 245705, "Shell": 3302, "Swift": 2170, "TypeScript": 2166868, "WGSL": 53649}, "longest_streak": 525, "non_fork_repos": 60, "public_repos": 68, "stars": 168}</metadata>
+  <metadata>{"commits": 2299, "contributions": 4824, "current_streak": 525, "languages": {"C": 1425, "C++": 105840, "CMake": 19728, "CSS": 302595, "Dart": 274720, "Dockerfile": 2090, "Go": 60923, "HTML": 173173, "Java": 33757, "JavaScript": 6839882, "Kotlin": 8318, "Objective-C": 38, "PHP": 4870, "PLpgSQL": 6450, "PowerShell": 1958, "Python": 1121748, "Rust": 258910, "Shell": 3302, "Swift": 2170, "TypeScript": 2166868, "WGSL": 55788}, "longest_streak": 525, "non_fork_repos": 60, "public_repos": 68, "stars": 168}</metadata>
   <rect x="0.5" y="0.5" width="849" height="279" fill="#0d1117" rx="10" stroke="#1e293b" />
   <style>
     @keyframes blink { 50% { opacity: 0 } }
@@ -30,21 +30,21 @@
   <text x="24" y="229" font-size="15" fill="#3b82f6" textLength="81.0" lengthAdjust="spacingAndGlyphs">Languages</text>
   <g id="language-bar">
     <rect x="136" y="220" width="690" height="8" fill="#1e293b" />
-    <rect x="136" y="220" width="414" height="8" fill="#1d4ed8" />
-    <rect x="550" y="220" width="131" height="8" fill="#3b82f6" />
-    <rect x="681" y="220" width="66" height="8" fill="#60a5fa" />
+    <rect x="136" y="220" width="412" height="8" fill="#1d4ed8" />
+    <rect x="548" y="220" width="131" height="8" fill="#3b82f6" />
+    <rect x="679" y="220" width="68" height="8" fill="#60a5fa" />
     <rect x="747" y="220" width="79" height="8" fill="#475569" />
   </g>
   <rect x="24" y="248" width="7" height="7" fill="#1d4ed8" rx="1" />
-  <text x="37" y="256" font-size="12" fill="#dbeafe" textLength="115.2" lengthAdjust="spacingAndGlyphs">JavaScript 60.0%<title>JavaScript (6,839,882 bytes)</title>
+  <text x="37" y="256" font-size="12" fill="#dbeafe" textLength="115.2" lengthAdjust="spacingAndGlyphs">JavaScript 59.8%<title>JavaScript (6,839,882 bytes)</title>
   </text>
   <rect x="224" y="248" width="7" height="7" fill="#3b82f6" rx="1" />
-  <text x="237" y="256" font-size="12" fill="#dbeafe" textLength="115.2" lengthAdjust="spacingAndGlyphs">TypeScript 19.0%<title>TypeScript (2,166,868 bytes)</title>
+  <text x="237" y="256" font-size="12" fill="#dbeafe" textLength="115.2" lengthAdjust="spacingAndGlyphs">TypeScript 18.9%<title>TypeScript (2,166,868 bytes)</title>
   </text>
   <rect x="424" y="248" width="7" height="7" fill="#60a5fa" rx="1" />
-  <text x="437" y="256" font-size="12" fill="#dbeafe" textLength="79.2" lengthAdjust="spacingAndGlyphs">Python 9.6%<title>Python (1,096,192 bytes)</title>
+  <text x="437" y="256" font-size="12" fill="#dbeafe" textLength="79.2" lengthAdjust="spacingAndGlyphs">Python 9.8%<title>Python (1,121,748 bytes)</title>
   </text>
   <rect x="624" y="248" width="7" height="7" fill="#475569" rx="1" />
-  <text x="637" y="256" font-size="12" fill="#dbeafe" textLength="79.2" lengthAdjust="spacingAndGlyphs">Other 11.4%<title>Other (1,300,711 bytes)</title>
+  <text x="637" y="256" font-size="12" fill="#dbeafe" textLength="79.2" lengthAdjust="spacingAndGlyphs">Other 11.5%<title>Other (1,316,055 bytes)</title>
   </text>
 </svg>
